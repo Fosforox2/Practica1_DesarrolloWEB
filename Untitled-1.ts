@@ -69,14 +69,11 @@ const inventarioConFrases = (): string[] => {
 //    agruparObjetosPorCategoria: () => Record<string, number>
 const agruparObjetosPorCategoria = (): Record<string, number> => {
     return objetos.reduce((acumulador, objeto) => {
-        if (acumulador[objeto.categoria]) {
-            acumulador[objeto.categoria] += objeto.poder;
-        } else {
-            acumulador[objeto.categoria] = objeto.poder;
-        }
+        acumulador[objeto.categoria] = (acumulador[objeto.categoria] ?? 0) + objeto.poder;
         return acumulador;
     }, {} as Record<string, number>);
 }
+
 //
 
 //    poderTotalInventario: () => number
